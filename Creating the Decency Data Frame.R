@@ -1,14 +1,18 @@
 library(readxl)
 
 
-setwd("D:/HRA-OTT/Downloads")
+setwd("Downloads")
 
 cpi_data<-read.csv("cpi_ons.csv")
 cor_data <- read.csv("cor_open_data.csv")
 lahs_data <- read.csv("lahs_open_data.csv")
 ro_data <- read.csv("ro_open_data.csv")
 
-BCIS_Indices <- read_excel("D:/Total Spending Need Analysis/BCIS Indices.xlsx", 
+setwd("..")
+
+setwd("Inputs")
+
+BCIS_Indices <- read_excel("BCIS Indices.xlsx", 
                            skip = 6)%>%
   clean_names()%>%
   select(date,fy_index_value)%>%
@@ -33,7 +37,7 @@ lahs_data<-lahs_data%>%
   select(Year,local_authority_code,la_owned_dwellings=a2ia,f13a,f13c)
 
 
-HRA_LAs <- read_excel("D:/HRA-OTT/Inputs/HRA-LAs.xlsx")%>%
+HRA_LAs <- read_excel("HRA-LAs.xlsx")%>%
   clean_names()%>%
   mutate(has_hra=TRUE)
 
@@ -71,30 +75,28 @@ ro_data<-ro_data1%>%
 
 
 
-setwd("D:/HRA-OTT")
-
-RO4_17_18 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 17-18",skip=4)%>%
+RO4_17_18 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 17-18",skip=4)%>%
   clean_names()%>%
   select(ons_code,repairs_and_maintenance)%>%
   mutate(year="2017-18")
 
-RO4_16_17 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 16-17",skip=6)%>%
+RO4_16_17 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 16-17",skip=6)%>%
   clean_names()%>%
   select(ons_code,repairs_and_maintenance)%>%
   mutate(year="2016-17")
 
-RO4_15_16 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 15-16",skip=6)%>%
+RO4_15_16 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 15-16",skip=6)%>%
   clean_names()%>%
   select(ons_code,repairs_and_maintenance)%>%
   mutate(year="2015-16")
 
-RO4_14_15 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 14-15",skip=5)%>%
+RO4_14_15 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 14-15",skip=5)%>%
   clean_names()%>%
   select(ons_code=2,repairs_and_maintenance=repairs_and_maintenance_133)%>%
   mutate(year="2014-15")%>%
   slice(-1,-2,-3)
 
-RO4_13_14 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 13-14",skip=5)%>%
+RO4_13_14 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 13-14",skip=5)%>%
   clean_names()%>%
   select(LA_LGF_code=1,repairs_and_maintenance=repairs_and_maintenance_132)%>%
   mutate(year="2013-14")%>%
@@ -103,7 +105,7 @@ RO4_13_14 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 13-14",sk
   select(-LA_LGF_code)
 
 
-RO4_12_13 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="RO4 12-13",skip=5)%>%
+RO4_12_13 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="RO4 12-13",skip=5)%>%
   clean_names()%>%
   select(LA_LGF_code=1,repairs_and_maintenance=repairs_and_maintenance_129)%>%
   mutate(year="2012-13")%>%
@@ -120,20 +122,20 @@ ro_mega<-rbind(ro_mega,RO4_13_14)
 ro_mega<-rbind(ro_mega,RO4_12_13)
 
 
-MRR_17_18 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 17-18",skip=3)%>%
+MRR_17_18 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="MRR 17-18",skip=3)%>%
   clean_names()%>%
   select(ons_code,mrr_capex=debits_mrr_used_to_finance_capital_expenditure)%>%
   mutate(year="2017-18")%>%
   mutate(mrr_capex=as.numeric(mrr_capex))
 
 
-MRR_16_17 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 16-17",skip=5)%>%
+MRR_16_17 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="MRR 16-17",skip=5)%>%
   clean_names()%>%
   select(ons_code,mrr_capex=debits_capital_expenditure_financed_by_the_mrr_equal_to_cor4_column_1_line_27)%>%
   mutate(year="2016-17")%>%
   mutate(mrr_capex=as.numeric(mrr_capex))
 
-MRR_15_16 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 15-16",skip=1)%>%
+MRR_15_16 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="MRR 15-16",skip=1)%>%
   clean_names()%>%
   select(ons_code,mrr_capex=debits_capital_expenditure_financed_by_the_mrr_equal_to_cor4_column_1_line_24)%>%
   mutate(year="2015-16")%>%
@@ -141,7 +143,7 @@ MRR_15_16 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 15-16",sk
 
 
 
-MRR_14_15 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 14-15",skip=2)%>%
+MRR_14_15 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="MRR 14-15",skip=2)%>%
   clean_names()%>%
   select(LA_LGF_code=ecode,mrr_capex=debits_capital_expenditure_financed_by_the_mrr_equal_to_cor4_column_1_line_24)%>%
   mutate(year="2014-15")%>%
@@ -150,7 +152,7 @@ MRR_14_15 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 14-15",sk
   mutate(mrr_capex=as.numeric(mrr_capex))
 
 
-MRR_13_14 <- read_excel("Inputs/Collated_RO_COR_LAHS.xlsx", sheet="MRR 13-14",skip=8)%>%
+MRR_13_14 <- read_excel("Collated_RO_COR_LAHS.xlsx", sheet="MRR 13-14",skip=8)%>%
   clean_names()%>%
   select(LA_LGF_code=ecode,mrr_capex=debits_capital_expenditure_financed_by_the_mrr_equal_to_cor4_column_1_line_24)%>%
   mutate(year="2013-14")%>%
@@ -190,6 +192,6 @@ decency_data_frame<-left_join(lahs_data,ro_mega,by=join_by(local_authority_code=
 
 
 
-setwd("D:/Total Spending Need Analysis")
+setwd("..")
 write.csv(decency_data_frame,"decency_data_frame.csv")
 

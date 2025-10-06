@@ -1,0 +1,22 @@
+{"title": {
+    "font": {
+        "family": "Arial",
+        "size": 22,
+        "weight": "bold"},
+    "xanchor": "centre"},
+"font": {
+    "family": "Arial",
+    "size": 16},
+"xaxis": {
+    "showgrid": false,
+    "tickcolor": "#cbcbcb",
+    "ticks": "outside"},
+"margin": {
+    "autoexpand": true,
+    "b": 75,
+    "l": 30,
+    "t": 50,
+    "r": 20},        
+"width": 640,
+"height": 480
+}
